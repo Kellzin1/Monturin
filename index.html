@@ -305,16 +305,24 @@ function render(){
   const allDone=completed===items.length;
   out+=`<section class="generation"><div class="genhead"><div class="species-summary"><h3>Generación ${idx+1}</h3><span class="genmeta">${completed}/${items.length} conseguidas</span></div><button class="complete" data-gen="${idx+1}" type="button">${allDone?"✓ Generación completada":"Completar generación"}</button></div>`;
   if(visible.length){
-   // En generaciones con cruces, agrupa por el primer color:
-   // por ejemplo, una subsección "Azur" y otra "Ámbar".
+   // Agrupa los cruces por los colores base introducidos en la generación
+   // anterior (que es la generación pura inmediatamente anterior).
+   // Ejemplo: los cruces posteriores a Marfil y Turquesa se separan
+   // en las subsecciones Marfil y Turquesa, no por cualquier primer color.
    const hasCrosses=items.some(x=>/\s+(?:y|e)\s+/i.test(x.item));
    const groups=new Map();
    if(hasCrosses){
+    const previousRaw=catalog[activeCategory][idx-1]?.[0]||"";
+    const anchors=previousRaw.split(";").map(x=>x.trim()).filter(Boolean);
+    anchors.forEach(anchor=>groups.set(anchor,[]));
     visible.forEach(x=>{
-     const first=x.item.split(/\s+(?:y|e)\s+/i)[0].trim();
-     if(!groups.has(first))groups.set(first,[]);
-     groups.get(first).push(x);
+     const parts=x.item.split(/\s+(?:y|e)\s+/i).map(v=>v.trim());
+     const anchor=anchors.find(color=>parts.some(part=>normalizeName(part)===normalizeName(color)));
+     const groupName=anchor||"Otros";
+     if(!groups.has(groupName))groups.set(groupName,[]);
+     groups.get(groupName).push(x);
     });
+    for(const [key,value] of [...groups])if(!value.length)groups.delete(key);
    }else{
     groups.set("",visible);
    }
