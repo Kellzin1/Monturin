@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Colección de Mulaguas · Dofus</title>
+<title>Colección de monturas · Dofus</title>
 <style>
 :root{--bg:#10131b;--panel:#191f2b;--panel2:#222a39;--text:#f3f5fb;--muted:#9ba7ba;--accent:#65d6c2;--line:#30394a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1d2a39 0,#10131b 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -10,7 +10,7 @@ main{max-width:1120px;margin:auto;padding:28px 18px 60px}.top{display:flex;align
 h1{font-size:clamp(25px,4vw,38px);margin:0;letter-spacing:-.04em}.sub{color:var(--muted);margin:6px 0 0}
 .profiles{display:flex;gap:9px;margin:25px 0 18px;flex-wrap:wrap}
 .profile{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 18px;border-radius:12px;cursor:pointer;font-weight:700}
-.profile.active{background:var(--accent);color:#10201f;border-color:var(--accent)}.profile{max-width:100%;overflow-wrap:anywhere}.small:disabled{opacity:.4;cursor:not-allowed}
+.profile.active{background:var(--accent);color:#10201f;border-color:var(--accent)}.categories{margin:0 0 18px}.generation{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#151c27;overflow:hidden}.genhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#202838}.genhead h3{margin:0;font-size:16px}.genbody{padding:13px}.subgroup{margin:4px 0 18px}.subgroup:last-child{margin-bottom:0}.subgroup-title{font-size:13px;font-weight:800;color:#c9d7e8;margin:0 0 9px;padding:7px 10px;border-left:3px solid var(--accent);background:#202838;border-radius:5px}.complete{background:#23473f;color:#d8fff3;border:1px solid #367a68;border-radius:9px;padding:8px 11px;font-weight:700;cursor:pointer}.genmeta{color:var(--muted);font-size:12px}.species-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.profile{max-width:100%;overflow-wrap:anywhere}.small:disabled{opacity:.4;cursor:not-allowed}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
 .num{font-size:30px;font-weight:800}.muted{color:var(--muted);font-size:13px}
 .progress{height:9px;background:#30394a;border-radius:20px;overflow:hidden;margin:15px 0 6px}.bar{height:100%;background:linear-gradient(90deg,#43b7a7,#9ce6bd);width:0%;transition:width .2s}
@@ -22,7 +22,7 @@ button.small{background:var(--panel2);color:var(--text);border:1px solid var(--l
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:11px}
 .card{background:linear-gradient(145deg,#202838,#171d28);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:11px;min-height:88px;cursor:pointer;transition:.15s}
 .card:hover{border-color:#71839b;transform:translateY(-1px)}.card.done{opacity:.48}
-.art{width:60px;height:60px;flex:0 0 60px;border-radius:10px;position:relative;overflow:hidden;background:#2c3444;border:1px solid #ffffff22;display:grid;place-items:center}.art img{width:100%;height:100%;object-fit:contain;image-rendering:auto}.art.loading:after{content:"…";color:#fff;position:absolute;font-size:18px}
+.art{width:60px;height:60px;flex:0 0 60px;border-radius:10px;position:relative;overflow:hidden;background:#2c3444;border:1px solid #ffffff22;display:grid;place-items:center}.art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;image-rendering:auto;padding:2px}.art.no-official-image{border-style:dashed}.art.no-official-image:after{content:"Sin imagen";position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:8px;color:#fff;background:#10131bcc}.art.loading:after{content:"…";color:#fff;position:absolute;font-size:18px}
 .orb{width:23px;height:23px;border-radius:50%;position:absolute;border:2px solid #ffffff99;box-shadow:0 2px 8px #0008}
 .orb.a{left:7px;top:14px}.orb.b{right:7px;top:14px}
 .cardname{font-weight:700;font-size:13px;line-height:1.25}.tag{font-size:10px;color:var(--muted);margin-top:5px}
@@ -30,11 +30,21 @@ button.small{background:var(--panel2);color:var(--text);border:1px solid var(--l
 .empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
 footer{margin-top:35px;color:var(--muted);font-size:12px}
 @media(max-width:520px){main{padding:20px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:9px;gap:8px}.art{width:46px;height:46px;flex-basis:46px}.cardname{font-size:12px}}
+
+.brand{display:flex;align-items:center;gap:12px}.site-logo{width:64px;height:64px;object-fit:contain;flex:0 0 64px}.theme-switcher{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.theme-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}.theme-btn.active{outline:2px solid var(--accent);outline-offset:1px}
+body[data-theme="light"]{--bg:#f2f5fa;--panel:#ffffff;--panel2:#e7edf5;--text:#172033;--muted:#64748b;--accent:#3976c6;--line:#cbd5e1;background:linear-gradient(145deg,#f7f9fc,#e7edf5);color:var(--text)}
+body[data-theme="light"] .generation{background:#fff}body[data-theme="light"] .genhead,body[data-theme="light"] .subgroup-title{background:#e8eef7;color:#25344b}body[data-theme="light"] .card{background:linear-gradient(145deg,#fff,#edf2f8)}body[data-theme="light"] .progress{background:#d5deea}body[data-theme="light"] .complete{background:#dcefe8;color:#17513e;border-color:#a8d5c4}
+body[data-theme="brakmar"]{--bg:#130d12;--panel:#21151d;--panel2:#321b25;--text:#f8edf1;--muted:#c09aa5;--accent:#e34b5e;--line:#56303a;background:radial-gradient(ellipse at top,#351722 0,#130d12 60%);color:var(--text)}
+body[data-theme="brakmar"] .generation{background:#1b1118}body[data-theme="brakmar"] .genhead,body[data-theme="brakmar"] .subgroup-title{background:#351b25;color:#ffe1e7}body[data-theme="brakmar"] .card{background:linear-gradient(145deg,#321c27,#1d1219)}body[data-theme="brakmar"] .progress{background:#482630}body[data-theme="brakmar"] .bar{background:linear-gradient(90deg,#a72e43,#fa8790)}body[data-theme="brakmar"] .complete{background:#57212d;color:#ffe4e8;border-color:#9d3b4c}
+body[data-theme="bonta"]{--bg:#0d1726;--panel:#15263d;--panel2:#203b5d;--text:#edf6ff;--muted:#a8bfd8;--accent:#55a9ef;--line:#31577c;background:radial-gradient(ellipse at top,#1c4770 0,#0d1726 62%);color:var(--text)}
+body[data-theme="bonta"] .generation{background:#112238}body[data-theme="bonta"] .genhead,body[data-theme="bonta"] .subgroup-title{background:#1c3b5c;color:#e1f2ff}body[data-theme="bonta"] .card{background:linear-gradient(145deg,#1b3552,#112338)}body[data-theme="bonta"] .progress{background:#284767}body[data-theme="bonta"] .bar{background:linear-gradient(90deg,#327ec1,#8ed2ff)}body[data-theme="bonta"] .complete{background:#174b70;color:#e3f5ff;border-color:#438bc0}
+
 </style>
 </head>
 <body><main>
-<div class="top"><div><h1>🐚 Colección de Mulaguas</h1><p class="sub">Décima generación · seguimiento individual por perfil</p></div><div class="muted">DOFUS</div></div>
+<div class="top"><div class="brand"><img class="site-logo" src="data:image/webp;base64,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" alt="Logo de la colección"><h1>Colección de monturas</h1></div><div class="theme-switcher" role="group" aria-label="Tema visual"><button class="theme-btn" data-theme-choice="light" type="button">Claro</button><button class="theme-btn" data-theme-choice="dark" type="button">Oscuro</button><button class="theme-btn" data-theme-choice="brakmar" type="button">Brakmar</button><button class="theme-btn" data-theme-choice="bonta" type="button">Bonta</button></div></div>
 <div class="profiles" id="profiles" role="tablist" aria-label="Perfiles"></div>
+<div class="profiles categories" id="categories" role="tablist" aria-label="Categorías"></div>
 <div class="controls" style="margin-top:-8px">
   <form id="newProfileForm" class="actions">
     <input id="newProfileName" type="text" maxlength="28" placeholder="Nombre del nuevo perfil…" aria-label="Nombre del nuevo perfil" required>
@@ -43,13 +53,13 @@ footer{margin-top:35px;color:var(--muted);font-size:12px}
   <button class="small" id="deleteProfile" type="button">Eliminar perfil actual</button>
 </div>
 <section class="stats">
-<div class="stat"><div class="num" id="owned">0</div><div class="muted">Conseguidas · <span id="profileName">Daenerys</span></div></div>
-<div class="stat"><div class="num" id="left">50</div><div class="muted">Pendientes</div></div>
+<div class="stat"><div class="num" id="owned">0</div><div class="muted">Conseguidas · <span id="categoryStatName">Dragopavos</span></div></div>
+<div class="stat"><div class="num" id="left">0</div><div class="muted">Pendientes · <span id="categoryStatName2">Dragopavos</span></div></div>
 </section>
 <div class="progress"><div class="bar" id="bar"></div></div>
 <div class="muted" id="percent">0% completado</div>
 <div class="controls">
-<input id="search" type="search" placeholder="Buscar mulagua…">
+<input id="search" type="search" placeholder="Buscar montura…">
 <div class="actions">
 <label class="checkline"><input type="checkbox" id="showDone"> Mostrar conseguidas</label>
 <button class="small" id="reset">Reiniciar perfil</button>
@@ -59,14 +69,49 @@ footer{margin-top:35px;color:var(--muted);font-size:12px}
 <footer>El progreso se guarda automáticamente en este navegador y queda separado por perfil. Si borras los datos del navegador, se perderá el progreso. Imágenes: iconos de monturas consultados desde la API pública de Dofusdude; si no se encuentra una imagen, se muestran los distintivos de color como respaldo.</footer>
 </main>
 <script>
-const base = [
-["Ámbar",["Dorada","Ébano","Índigo","Púrpura","Orquídea","Almendrada","Roja","Marfil","Turquesa","Esmeralda","Ciruela","Coral","Azur","Aguamarina"]],
-["Coral",["Dorada","Ébano","Índigo","Púrpura","Orquídea","Almendrada","Roja","Marfil","Turquesa","Esmeralda","Ciruela","Azur","Aguamarina"]],
-["Azur",["Dorada","Ébano","Índigo","Púrpura","Orquídea","Almendrada","Roja","Marfil","Turquesa","Esmeralda","Ciruela","Aguamarina"]],
-["Aguamarina",["Dorada","Ébano","Índigo","Púrpura","Orquídea","Almendrada","Roja","Marfil","Turquesa","Esmeralda","Ciruela"]]
-];
-const colors={ "Ámbar":"#d99b27","Coral":"#ef806d","Azur":"#438bd7","Aguamarina":"#54c9c2","Dorada":"#edc64b","Ébano":"#34313b","Índigo":"#5153a9","Púrpura":"#a36acb","Orquídea":"#d18bbd","Almendrada":"#c58b58","Roja":"#bd4148","Marfil":"#eee6ce","Turquesa":"#35b9b0","Esmeralda":"#278a5b","Ciruela":"#713e83"};
-const all=base.flatMap(([a,bs])=>bs.map(b=>({id:a+"|"+b,a,b,name:`Mulagua ${a.toLowerCase()} y ${b.toLowerCase()}`})));
+
+const catalog = {
+ "Dragopavos": [
+  ["Almendrado;Dorado;Pelirrojo"],
+  ["Almendrado y dorado;Almendrado y pelirrojo;Dorado y pelirrojo"],
+  ["Índigo;Ébano"],
+  ["Almendrado e índigo;Almendrado y ébano;Dorado e índigo;Dorado y ébano;Índigo y pelirrojo;Ébano e índigo;Ébano y pelirrojo"],
+  ["Orquídeo;Púrpura"],
+  ["Almendrado y orquídeo;Almendrado y púrpura;Dorado y orquídeo;Dorado y púrpura;Índigo y orquídeo;Índigo y púrpura;Orquídeo y púrpura;Orquídeo y pelirrojo;Púrpura y pelirrojo;Ébano y orquídeo;Ébano y púrpura"],
+  ["Marfil;Turquesa"],
+  ["Almendrado y marfil;Almendrado y turquesa;Dorado y marfil;Dorado y turquesa;Índigo y marfil;Índigo y turquesa;Marfil y orquídeo;Marfil y púrpura;Marfil y pelirrojo;Marfil y turquesa;Turquesa y orquídeo;Turquesa y púrpura;Turquesa y pelirrojo;Ébano y marfil;Ébano y turquesa"],
+  ["Ciruela;Esmeralda"],
+  ["Almendrado y esmeralda;Dorado y esmeralda;Ciruela y almendrado;Ciruela y dorado;Ciruela e índigo;Ciruela y marfil;Ciruela y orquídeo;Ciruela y púrpura;Ciruela y pelirrojo;Ciruela y turquesa;Ciruela y ébano;Ciruela y esmeralda;Ébano y esmeralda;Esmeralda e índigo;Esmeralda y marfil;Esmeralda y orquídeo;Esmeralda y púrpura;Esmeralda y pelirrojo;Esmeralda y turquesa"]
+ ],
+ "Mulaguas": [
+  ["Dorada;Índigo;Orquídea;Púrpura;Ébano"],
+  ["Dorada e índigo;Dorada y orquídea;Dorada y púrpura;Dorada y ébano;Índigo y orquídea;Índigo y púrpura;Orquídea y púrpura;Ébano e índigo;Ébano y orquídea;Ébano y púrpura"],
+  ["Almendrada;Roja"],
+  ["Dorada y almendrada;Índigo y almendrada;Orquídea y almendrada;Púrpura y almendrada;Roja y almendrada;Roja y dorada;Roja e índigo;Roja y orquídea;Roja y púrpura;Roja y ébano;Ébano y almendrada"],
+  ["Marfil;Turquesa"],
+  ["Almendrada y marfil;Dorada y marfil;Índigo y marfil;Orquídea y marfil;Púrpura y marfil;Roja y marfil;Turquesa y almendrada;Turquesa y dorada;Turquesa e índigo;Turquesa y marfil;Turquesa y orquídea;Turquesa y púrpura;Turquesa y roja;Turquesa y ébano;Ébano y marfil"],
+  ["Ciruela;Esmeralda"],
+  ["Almendrada y esmeralda;Dorada y esmeralda;Índigo y esmeralda;Marfil y esmeralda;Orquídea y esmeralda;Púrpura y esmeralda;Ciruela y almendrada;Ciruela y dorada;Ciruela e índigo;Ciruela y marfil;Ciruela y orquídea;Ciruela y púrpura;Ciruela y roja;Ciruela y turquesa;Ciruela y ébano;Ciruela y esmeralda;Roja y esmeralda;Turquesa y esmeralda;Ébano y esmeralda"],
+  ["Aguamarina;Ámbar;Azur;Coral"],
+  ["Aguamarina y almendrada;Aguamarina y dorada;Aguamarina e índigo;Aguamarina y marfil;Aguamarina y orquídea;Aguamarina y púrpura;Aguamarina y ciruela;Aguamarina y roja;Aguamarina y turquesa;Aguamarina y ébano;Aguamarina y esmeralda;Ámbar y aguamarina;Ámbar y almendrada;Ámbar y azur;Ámbar y coral;Ámbar y dorada;Ámbar e índigo;Ámbar y marfil;Ámbar y orquídea;Ámbar y púrpura;Ámbar y ciruela;Ámbar y roja;Ámbar y turquesa;Ámbar y ébano;Ámbar y esmeralda;Azur y aguamarina;Azur y almendrada;Azur y dorada;Azur e índigo;Azur y marfil;Azur y orquídea;Azur y púrpura;Azur y ciruela;Azur y roja;Azur y turquesa;Azur y ébano;Azur y esmeralda;Coral y aguamarina;Coral y almendrada;Coral y azur;Coral y dorada;Coral e índigo;Coral y marfil;Coral y orquídea;Coral y púrpura;Coral y ciruela;Coral y roja;Coral y turquesa;Coral y ébano;Coral y esmeralda"]
+ ],
+ "Vuelocerontes": [
+  ["Índigo;Orquídeo;Púrpura;Ébano"],
+  ["Índigo y ébano;Orquídeo e índigo;Orquídeo y ébano;Púrpura e índigo;Púrpura y orquídeo;Púrpura y ébano"],
+  ["Almendrado;Marfil;Pelirrojo;Turquesa"],
+  ["Almendrado e índigo;Almendrado y marfil;Almendrado y orquídeo;Almendrado y púrpura;Almendrado y pelirrojo;Almendrado y turquesa;Almendrado y ébano;Marfil e índigo;Marfil y orquídeo;Marfil y púrpura;Marfil y turquesa;Marfil y ébano;Pelirrojo e índigo;Pelirrojo y marfil;Pelirrojo y orquídeo;Pelirrojo y púrpura;Pelirrojo y turquesa;Pelirrojo y ébano;Turquesa e índigo;Turquesa y orquídeo;Turquesa y púrpura;Turquesa y ébano"],
+  ["Ciruela;Esmeralda"],
+  ["Ciruela y almendrado;Ciruela e índigo;Ciruela y marfil;Ciruela y orquídeo;Ciruela y púrpura;Ciruela y pelirrojo;Ciruela y turquesa;Ciruela y ébano;Ciruela y esmeralda;Esmeralda y almendrado;Esmeralda e índigo;Esmeralda y marfil;Esmeralda y orquídeo;Esmeralda y púrpura;Esmeralda y pelirrojo;Esmeralda y turquesa;Esmeralda y ébano"],
+  ["Dorado"],
+  ["Dorado y almendrado;Dorado e índigo;Dorado y marfil;Dorado y orquídeo;Dorado y púrpura;Dorado y ciruela;Dorado y pelirrojo;Dorado y turquesa;Dorado y ébano;Dorado y esmeralda"],
+  ["Amatista;Jade;Rubí;Zafiro"],
+  ["Amatista y almendrado;Amatista y dorado;Amatista e índigo;Amatista y marfil;Amatista y orquídeo;Amatista y púrpura;Amatista y ciruela;Amatista y pelirrojo;Amatista y turquesa;Amatista y ébano;Amatista y esmeralda;Jade y almendrado;Jade y amatista;Jade y dorado;Jade e índigo;Jade y marfil;Jade y orquídeo;Jade y púrpura;Jade y ciruela;Jade y pelirrojo;Jade y rubí;Jade y zafiro;Jade y turquesa;Jade y ébano;Jade y esmeralda;Rubí y almendrado;Rubí y amatista;Rubí y dorado;Rubí e índigo;Rubí y marfil;Rubí y orquídeo;Rubí y púrpura;Rubí y ciruela;Rubí y pelirrojo;Rubí y zafiro;Rubí y turquesa;Rubí y ébano;Rubí y esmeralda;Zafiro y almendrado;Zafiro y amatista;Zafiro y dorado;Zafiro e índigo;Zafiro y marfil;Zafiro y orquídeo;Zafiro y púrpura;Zafiro y ciruela;Zafiro y pelirrojo;Zafiro y turquesa;Zafiro y ébano;Zafiro y esmeralda"]
+ ]
+};
+const speciesNames=Object.keys(catalog);
+const colors={"Ámbar":"#d99b27","Coral":"#ef806d","Azur":"#438bd7","Aguamarina":"#54c9c2","Dorada":"#edc64b","Dorado":"#edc64b","Ébano":"#34313b","Índigo":"#5153a9","Púrpura":"#a36acb","Orquídeo":"#d18bbd","Almendrado":"#c58b58","Almendrada":"#c58b58","Roja":"#bd4148","Pelirrojo":"#bd4148","Marfil":"#eee6ce","Turquesa":"#35b9b0","Esmeralda":"#278a5b","Ciruela":"#713e83","Amatista":"#9565c7","Jade":"#48a88b","Rubí":"#b63f54","Zafiro":"#3d68b5"};
+
+const all=speciesNames.flatMap(species=>catalog[species].flatMap((items,idx)=>items[0].split(";").map(item=>({id:`${species}|${idx+1}|${item}`,species,gen:idx+1,item,name:`${species.slice(0,-1)} ${item}`}))));
 const $=id=>document.getElementById(id);
 const PROFILE_KEY="mulaguas10_profiles";
 const ACTIVE_KEY="mulaguas10_active_profile";
@@ -95,7 +140,7 @@ function renderProfiles(){
   b.addEventListener("click",()=>selectProfile(p));
   $("profiles").appendChild(b);
  });
- $("profileName").textContent=profile;
+ if($("profileName"))$("profileName").textContent=profile||"Sin perfil";
  $("deleteProfile").disabled=!profile;
  $("deleteProfile").title=profile?"Eliminar este perfil y su progreso":"No hay ningún perfil para eliminar";
 }
@@ -116,86 +161,206 @@ $("deleteProfile").addEventListener("click",()=>{
  profiles=profiles.filter(p=>p!==profile);saveProfiles();selectProfile(profiles[0]);
 });
 
-// Busca cada montura en la API de Dofusdude, que devuelve la URL de su imagen oficial.
+// Resuelve imágenes mediante coincidencia estricta de nombre y familia.
+// Evita reutilizar resultados parciales (por ejemplo, otro color de montura).
 const imageCache = new Map();
+const normalizeName = s => (s || "").toString()
+ .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+ .replace(/[’']/g,"").replace(/\s+/g," ").trim().toLocaleLowerCase();
+const familyNames = {
+ "Dragopavos": {es:"Dragopavo",fr:"Dragodinde",en:"Dragoturkey"},
+ "Vuelocerontes": {es:"Vueloceronte",fr:"Volkorne",en:"Volkorne"},
+ "Mulaguas": {es:"Mulagua",fr:"Muldo",en:"Seemyool"}
+};
+const colorTranslations = {
+ "Almendrado":{es:"Almendrado",fr:"Amande",en:"Almond"},
+ "Almendrada":{es:"Almendrada",fr:"Amande",en:"Almond"},
+ "Dorado":{es:"Dorado",fr:"Dorée",en:"Golden"},
+ "Dorada":{es:"Dorada",fr:"Dorée",en:"Golden"},
+ "Pelirrojo":{es:"Pelirrojo",fr:"Rousse",en:"Ginger"},
+ "Roja":{es:"Roja",fr:"Rousse",en:"Ginger"},
+ "Índigo":{es:"Índigo",fr:"Indigo",en:"Indigo"},
+ "Ébano":{es:"Ébano",fr:"Ebène",en:"Ebony"},
+ "Orquídeo":{es:"Orquídeo",fr:"Orchidée",en:"Orchid"},
+ "Orquídea":{es:"Orquídea",fr:"Orchidée",en:"Orchid"},
+ "Púrpura":{es:"Púrpura",fr:"Pourpre",en:"Purple"},
+ "Marfil":{es:"Marfil",fr:"Ivoire",en:"Ivory"},
+ "Turquesa":{es:"Turquesa",fr:"Turquoise",en:"Turquoise"},
+ "Ciruela":{es:"Ciruela",fr:"Prune",en:"Plum"},
+ "Esmeralda":{es:"Esmeralda",fr:"Émeraude",en:"Emerald"},
+ "Ámbar":{es:"Ámbar",fr:"Ambrée",en:"Amber"},
+ "Coral":{es:"Coral",fr:"Corail",en:"Coral"},
+ "Azur":{es:"Azur",fr:"Azur",en:"Azure"},
+ "Aguamarina":{es:"Aguamarina",fr:"Aigue-marine",en:"Aquamarine"},
+ "Amatista":{es:"Amatista",fr:"Améthyste",en:"Amethyst"},
+ "Jade":{es:"Jade",fr:"Jade",en:"Jade"},
+ "Rubí":{es:"Rubí",fr:"Rubis",en:"Ruby"},
+ "Zafiro":{es:"Zafiro",fr:"Saphir",en:"Sapphire"}
+};
+function translateCombination(item,lang){
+ const words=item.split(/\s+(?:y|e)\s+/i);
+ return words.map(w=>colorTranslations[w]?.[lang]||w).join(lang==="fr"?" et ":" and ");
+}
 async function officialIcon(name, box){
  if(imageCache.has(name)){
-   const url=imageCache.get(name);
-   if(url)showIcon(box,url);
-   return;
+  const cached=imageCache.get(name);
+  if(cached)showIcon(box,cached);else box.classList.remove("loading");
+  return;
  }
  box.classList.add("loading");
- const queries=[name, name.replace(/^Mulagua /i,"")];
- for(const lang of ["es","en","fr"]){
-  for(const query of queries){
-   try{
-    const endpoint=`https://api.dofusdu.de/dofus3/v1/${lang}/mounts/search?query=${encodeURIComponent(query)}&limit=30`;
-    const res=await fetch(endpoint,{headers:{Accept:"application/json"}});
-    if(!res.ok)continue;
-    const data=await res.json();
-    const rows=Array.isArray(data)?data:(data.items||data.mounts||[]);
-    const norm=s=>(s||"").toString().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase();
-    const target=norm(query);
-    const hit=rows.find(r=>norm(r.name)===target) ||
-              rows.find(r=>norm(r.name).includes(target) || target.includes(norm(r.name)));
-    const images=hit?.image_urls||hit?.images||{};
-    const url=images.sd||images.hq||images.hd||images.icon||hit?.image_url||hit?.image;
-    if(url && typeof url==="string"){
-      imageCache.set(name,url);
-      showIcon(box,url);
-      return;
-    }
-   }catch(e){}
-  }
+ const parts=(box.closest(".card")?.dataset.id||"").split("|");
+ const species=parts[0]||"";
+ const item=parts.slice(2).join("|")||name.replace(/^(Dragopavo|Vueloceronte|Mulagua)\s+/i,"");
+ const langs=["es","fr","en"];
+ for(const lang of langs){
+  const family=familyNames[species]?.[lang];
+  if(!family)continue;
+  const translated=translateCombination(item,lang);
+  const expectedColors=translated.split(/\s+(?:et|and)\s+/i).map(normalizeName).filter(Boolean);
+  try{
+   const params=new URLSearchParams({query:translated,limit:"100"});
+   params.set("filter[family.name]",family);
+   const endpoint=`https://api.dofusdu.de/dofus3/v1/${lang}/mounts/search?${params.toString()}`;
+   const res=await fetch(endpoint,{headers:{Accept:"application/json"}});
+   if(!res.ok)continue;
+   const rows=await res.json();
+   if(!Array.isArray(rows))continue;
+   // The API's family filter is authoritative. Some responses omit family metadata,
+   // so validate the exact color combination in the mount name, regardless of order.
+   const colorTokens = value => normalizeName(value)
+    .replace(/[^a-z0-9]+/g," ")
+    .split(" ").filter(Boolean);
+   const familyWords = new Set([
+    ...colorTokens(family),
+    ...colorTokens(familyNames[species]?.es||""),
+    ...colorTokens(familyNames[species]?.fr||""),
+    ...colorTokens(familyNames[species]?.en||""),
+    "et","and","y","e"
+   ]);
+   const expectedSorted = expectedColors.flatMap(color=>colorTokens(color)).sort();
+   const hit=rows.find(r=>{
+    // API results may include the family name in r.name; remove only those
+    // family/connector words, then compare the complete color token set.
+    const actualSorted = colorTokens(r.name).filter(token=>!familyWords.has(token)).sort();
+    return expectedSorted.length>0 &&
+      actualSorted.length===expectedSorted.length &&
+      actualSorted.every((token,index)=>token===expectedSorted[index]);
+   });
+   if(!hit)continue;
+   const images=hit.image_urls||hit.images||{};
+   const url=images.hd||images.hq||images.sd||images.icon||hit.image_url||hit.image;
+   if(typeof url==="string" && /^https?:\/\//i.test(url)){
+    imageCache.set(name,url);showIcon(box,url);return;
+   }
+  }catch(e){}
  }
  imageCache.set(name,null);
  box.classList.remove("loading");
+ box.classList.add("no-official-image");
 }
 function showIcon(box,url){
  box.classList.remove("loading");
  const img=document.createElement("img");
- img.alt="Imagen de mulagua de Dofusdude";
+ img.alt="Imagen oficial de montura de Dofusdude";
  img.loading="lazy";
  img.referrerPolicy="no-referrer";
  img.src=url;
  img.onerror=()=>{img.remove();box.classList.remove("loading")};
  box.replaceChildren(img);
 }
+let activeCategory="Dragopavos";
+function renderCategories(){
+ $("categories").innerHTML="";
+ speciesNames.forEach(name=>{
+  const b=document.createElement("button");b.type="button";
+  b.className="profile"+(name===activeCategory?" active":"");b.textContent=name;
+  b.addEventListener("click",()=>{activeCategory=name;render()});
+  $("categories").appendChild(b);
+ });
+}
 function render(){
- renderProfiles();
+ renderProfiles();renderCategories();
+ const categoryItems=all.filter(x=>x.species===activeCategory);
+ const total=categoryItems.length;
+ $("categoryStatName").textContent=activeCategory;
+ $("categoryStatName2").textContent=activeCategory;
  if(!profile){
-  $("profileName").textContent="Sin perfil";
-  $("owned").textContent="0";$("left").textContent=all.length;
+  $("owned").textContent="0";$("left").textContent=total;
   $("bar").style.width="0%";$("percent").textContent="Crea un perfil para comenzar";
   $("collection").innerHTML='<div class="empty">Todavía no hay perfiles. Escribe un nombre arriba y pulsa «Crear perfil» para comenzar tu colección.</div>';
-  $("reset").disabled=true;
-  return;
+  $("reset").disabled=true;return;
  }
  $("reset").disabled=false;
- const done=saved[profile]||[],count=done.length;$("owned").textContent=count;$("left").textContent=all.length-count;
- const pct=Math.round(count/all.length*100);$("bar").style.width=pct+"%";$("percent").textContent=pct+"% completado";
+ const done=saved[profile]||[];
+ const count=categoryItems.filter(x=>done.includes(x.id)).length;
+ $("owned").textContent=count;$("left").textContent=total-count;
+ const pct=total?Math.round(count/total*100):0;$("bar").style.width=pct+"%";$("percent").textContent=pct+"% completado en "+activeCategory;
  const show=$("showDone").checked,term=$("search").value.trim().toLocaleLowerCase("es");
- let html="";
- base.forEach(([a,bs])=>{
-  const items=all.filter(x=>x.a===a&& (show||!done.includes(x.id)) && (!term||x.name.includes(term)));
-  if(!items.length)return;
-  html+=`<section class="group"><h2><span>Mulaguas ${a}</span><span class="muted">${bs.filter(b=>done.includes(a+"|"+b)).length}/${bs.length}</span></h2><div class="grid">`;
-  items.forEach(x=>{
-   const is=done.includes(x.id);
-   html+=`<article class="card ${is?"done":""}" data-id="${x.id}" role="checkbox" aria-checked="${is}" tabindex="0">
-    <div class="art" data-img-for="${encodeURIComponent(x.name)}"><i class="orb a" style="background:${colors[x.a]}"></i><i class="orb b" style="background:${colors[x.b]}"></i></div>
-    <div><div class="cardname">${x.name}</div><div class="tag">${is?"✓ CONSEGUIDA":"PENDIENTE"}</div></div></article>`;
-  });
-  html+="</div></section>";
+ const generations=catalog[activeCategory];let out="";
+ generations.forEach((raw,idx)=>{
+  const items=raw[0].split(";").map(item=>({id:`${activeCategory}|${idx+1}|${item}`,item,name:`${activeCategory.slice(0,-1)} ${item}`}));
+  const completed=items.filter(x=>done.includes(x.id)).length;
+  const visible=items.filter(x=>(show||!done.includes(x.id))&&(!term||x.name.toLocaleLowerCase("es").includes(term)));
+  if(term&&!visible.length)return;
+  const allDone=completed===items.length;
+  out+=`<section class="generation"><div class="genhead"><div class="species-summary"><h3>Generación ${idx+1}</h3><span class="genmeta">${completed}/${items.length} conseguidas</span></div><button class="complete" data-gen="${idx+1}" type="button">${allDone?"✓ Generación completada":"Completar generación"}</button></div>`;
+  if(visible.length){
+   // En generaciones con cruces, agrupa por el primer color:
+   // por ejemplo, una subsección "Azur" y otra "Ámbar".
+   const hasCrosses=items.some(x=>/\s+(?:y|e)\s+/i.test(x.item));
+   const groups=new Map();
+   if(hasCrosses){
+    visible.forEach(x=>{
+     const first=x.item.split(/\s+(?:y|e)\s+/i)[0].trim();
+     if(!groups.has(first))groups.set(first,[]);
+     groups.get(first).push(x);
+    });
+   }else{
+    groups.set("",visible);
+   }
+   out+='<div class="genbody">';
+   for(const [groupName,groupItems] of groups){
+    if(groupName)out+=`<section class="subgroup"><h4 class="subgroup-title">${groupName}</h4><div class="grid">`;
+    else out+='<div class="grid">';
+    groupItems.forEach(x=>{
+     const is=done.includes(x.id);
+     const parts=x.item.split(/\s+(?:y|e)\s+/i);
+     const c1=colors[parts[0]]||"#65758b",c2=colors[parts[1]]||c1;
+     out+=`<article class="card ${is?"done":""}" data-id="${x.id}" role="checkbox" aria-checked="${is}" tabindex="0">
+      <div class="art" data-img-for="${encodeURIComponent(x.name)}"><i class="orb a" style="background:${c1}"></i><i class="orb b" style="background:${c2}"></i></div>
+      <div><div class="cardname">${x.name}</div><div class="tag">${is?"✓ CONSEGUIDA":"PENDIENTE"}</div></div></article>`;
+    });
+    out+='</div>';
+    if(groupName)out+='</section>';
+   }
+   out+='</div>';
+  }else if(show){out+='<div class="genbody muted">Todas las monturas de esta generación están conseguidas.</div>';}
+  out+='</section>';
  });
- $("collection").innerHTML=html||'<div class="empty">No hay mulaguas que coincidan con la búsqueda.</div>';
+ $("collection").innerHTML=out||'<div class="empty">No hay monturas pendientes en esta generación o no coinciden con la búsqueda.</div>';
  document.querySelectorAll(".art[data-img-for]").forEach(box=>officialIcon(decodeURIComponent(box.dataset.imgFor),box));
  document.querySelectorAll(".card").forEach(card=>{
-  const toggle=()=>{const id=card.dataset.id; saved[profile]=saved[profile].includes(id)?saved[profile].filter(x=>x!==id):[...saved[profile],id];persist()};
+  const toggle=()=>{const id=card.dataset.id;saved[profile]=saved[profile]||[];saved[profile]=saved[profile].includes(id)?saved[profile].filter(x=>x!==id):[...saved[profile],id];persist()};
   card.addEventListener("click",toggle);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
  });
+ document.querySelectorAll(".complete").forEach(btn=>btn.addEventListener("click",()=>{
+  const gen=Number(btn.dataset.gen);
+  const ids=catalog[activeCategory][gen-1][0].split(";").map(item=>`${activeCategory}|${gen}|${item}`);
+  const current=saved[profile]||[];
+  const allDone=ids.every(id=>current.includes(id));
+  saved[profile]=allDone?current.filter(id=>!ids.includes(id)):[...new Set([...current,...ids])];
+  persist();
+ }));
 }
 $("search").addEventListener("input",render);$("showDone").addEventListener("change",render);
 $("reset").addEventListener("click",()=>{if(confirm("¿Reiniciar el progreso de "+profile+"?")){saved[profile]=[];persist()}});
+const themeKey="mountain_collection_theme";
+function setTheme(theme){
+ document.body.dataset.theme=theme;
+ localStorage.setItem(themeKey,theme);
+ document.querySelectorAll(".theme-btn").forEach(btn=>btn.classList.toggle("active",btn.dataset.themeChoice===theme));
+}
+document.querySelectorAll(".theme-btn").forEach(btn=>btn.addEventListener("click",()=>setTheme(btn.dataset.themeChoice)));
+setTheme(localStorage.getItem(themeKey)||"dark");
 render();
 </script></body></html>
