@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colección de Mulaguas · Dofus</title>
+<style>
+:root{--bg:#10131b;--panel:#191f2b;--panel2:#222a39;--text:#f3f5fb;--muted:#9ba7ba;--accent:#65d6c2;--line:#30394a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1d2a39 0,#10131b 55%);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(25px,4vw,38px);margin:0;letter-spacing:-.04em}.sub{color:var(--muted);margin:6px 0 0}
+.profiles{display:flex;gap:9px;margin:25px 0 18px;flex-wrap:wrap}
+.profile{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 18px;border-radius:12px;cursor:pointer;font-weight:700}
+.profile.active{background:var(--accent);color:#10201f;border-color:var(--accent)}.profile{max-width:100%;overflow-wrap:anywhere}.small:disabled{opacity:.4;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
+.num{font-size:30px;font-weight:800}.muted{color:var(--muted);font-size:13px}
+.progress{height:9px;background:#30394a;border-radius:20px;overflow:hidden;margin:15px 0 6px}.bar{height:100%;background:linear-gradient(90deg,#43b7a7,#9ce6bd);width:0%;transition:width .2s}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:22px 0}
+input[type=search]{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px;color:var(--text);min-width:min(100%,280px);font:inherit}
+.checkline{color:var(--muted);display:flex;gap:8px;align-items:center}.actions{display:flex;gap:8px;flex-wrap:wrap}
+button.small{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:9px 12px;border-radius:9px;cursor:pointer}
+.group{margin:26px 0}.group h2{font-size:18px;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:11px}
+.card{background:linear-gradient(145deg,#202838,#171d28);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:11px;min-height:88px;cursor:pointer;transition:.15s}
+.card:hover{border-color:#71839b;transform:translateY(-1px)}.card.done{opacity:.48}
+.art{width:60px;height:60px;flex:0 0 60px;border-radius:10px;position:relative;overflow:hidden;background:#2c3444;border:1px solid #ffffff22;display:grid;place-items:center}.art img{width:100%;height:100%;object-fit:contain;image-rendering:auto}.art.loading:after{content:"…";color:#fff;position:absolute;font-size:18px}
+.orb{width:23px;height:23px;border-radius:50%;position:absolute;border:2px solid #ffffff99;box-shadow:0 2px 8px #0008}
+.orb.a{left:7px;top:14px}.orb.b{right:7px;top:14px}
+.cardname{font-weight:700;font-size:13px;line-height:1.25}.tag{font-size:10px;color:var(--muted);margin-top:5px}
+.card.done .cardname{text-decoration:line-through}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+footer{margin-top:35px;color:var(--muted);font-size:12px}
+@media(max-width:520px){main{padding:20px 12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:9px;gap:8px}.art{width:46px;height:46px;flex-basis:46px}.cardname{font-size:12px}}
+</style>
+</head>
+<body><main>
+<div class="top"><div><h1>🐚 Colección de Mulaguas</h1><p class="sub">Décima generación · seguimiento individual por perfil</p></div><div class="muted">DOFUS</div></div>
+<div class="profiles" id="profiles" role="tablist" aria-label="Perfiles"></div>
+<div class="controls" style="margin-top:-8px">
+  <form id="newProfileForm" class="actions">
+    <input id="newProfileName" type="text" maxlength="28" placeholder="Nombre del nuevo perfil…" aria-label="Nombre del nuevo perfil" required>
+    <button class="small" type="submit">＋ Crear perfil</button>
+  </form>
+  <button class="small" id="deleteProfile" type="button">Eliminar perfil actual</button>
+</div>
+<section class="stats">
+<div class="stat"><div class="num" id="owned">0</div><div class="muted">Conseguidas · <span id="profileName">Daenerys</span></div></div>
+<div class="stat"><div class="num" id="left">50</div><div class="muted">Pendientes</div></div>
+</section>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="muted" id="percent">0% completado</div>
+<div class="controls">
+<input id="search" type="search" placeholder="Buscar mulagua…">
+<div class="actions">
+<label class="checkline"><input type="checkbox" id="showDone"> Mostrar conseguidas</label>
+<button class="small" id="reset">Reiniciar perfil</button>
+</div>
+</div>
+<div id="collection"></div>
+<footer>El progreso se guarda automáticamente en este navegador y queda separado por perfil. Si borras los datos del navegador, se perderá el progreso. Imágenes: iconos de monturas consultados desde la API pública de Dofusdude; si no se encuentra una imagen, se muestran los distintivos de color como respaldo.</footer>
+</main>
+<script>
+const base = [
+["Ámbar",["Dorada","Ébano","Índigo","Púrpura","Orquídea","Almendrada","Roja","Marfil","Turquesa","Esmeralda","Ciruela","Coral","Azur","Aguamarina"]],
+["Coral",["Dorada","Ébano","Índigo","Púrpura","Orquídea","Almendrada","Roja","Marfil","Turquesa","Esmeralda","Ciruela","Azur","Aguamarina"]],
+["Azur",["Dorada","Ébano","Índigo","Púrpura","Orquídea","Almendrada","Roja","Marfil","Turquesa","Esmeralda","Ciruela","Aguamarina"]],
+["Aguamarina",["Dorada","Ébano","Índigo","Púrpura","Orquídea","Almendrada","Roja","Marfil","Turquesa","Esmeralda","Ciruela"]]
+];
+const colors={ "Ámbar":"#d99b27","Coral":"#ef806d","Azur":"#438bd7","Aguamarina":"#54c9c2","Dorada":"#edc64b","Ébano":"#34313b","Índigo":"#5153a9","Púrpura":"#a36acb","Orquídea":"#d18bbd","Almendrada":"#c58b58","Roja":"#bd4148","Marfil":"#eee6ce","Turquesa":"#35b9b0","Esmeralda":"#278a5b","Ciruela":"#713e83"};
+const all=base.flatMap(([a,bs])=>bs.map(b=>({id:a+"|"+b,a,b,name:`Mulagua ${a.toLowerCase()} y ${b.toLowerCase()}`})));
+const $=id=>document.getElementById(id);
+const PROFILE_KEY="mulaguas10_profiles";
+const ACTIVE_KEY="mulaguas10_active_profile";
+const PROGRESS_PREFIX="mulaguas10_progress_";
+const cleanName=s=>s.trim().replace(/\\s+/g," ");
+let profiles=[];
+try{profiles=JSON.parse(localStorage.getItem(PROFILE_KEY)||"[]")}catch{profiles=[]}
+if(!Array.isArray(profiles))profiles=[];
+let profile=localStorage.getItem(ACTIVE_KEY);
+if(!profiles.includes(profile))profile=profiles[0]||null;
+const key=p=>PROGRESS_PREFIX+p;
+const load=p=>{try{return JSON.parse(localStorage.getItem(key(p))||"[]")}catch{return []}};
+let saved=Object.fromEntries(profiles.map(p=>[p,load(p)]));
+function saveProfiles(){localStorage.setItem(PROFILE_KEY,JSON.stringify(profiles))}
+function persist(){localStorage.setItem(key(profile),JSON.stringify(saved[profile]));render()}
+function selectProfile(p){
+ if(!profiles.includes(p))return;
+ profile=p;localStorage.setItem(ACTIVE_KEY,p);render();
+}
+function renderProfiles(){
+ $("profiles").innerHTML="";
+ profiles.forEach(p=>{
+  const b=document.createElement("button");
+  b.className="profile"+(p===profile?" active":"");
+  b.type="button";b.textContent=p;b.title="Cambiar al perfil "+p;
+  b.addEventListener("click",()=>selectProfile(p));
+  $("profiles").appendChild(b);
+ });
+ $("profileName").textContent=profile;
+ $("deleteProfile").disabled=!profile;
+ $("deleteProfile").title=profile?"Eliminar este perfil y su progreso":"No hay ningún perfil para eliminar";
+}
+$("newProfileForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=cleanName($("newProfileName").value);
+ if(!name)return;
+ if(profiles.some(p=>p.toLocaleLowerCase("es")===name.toLocaleLowerCase("es"))){
+  alert("Ya existe un perfil con ese nombre.");return;
+ }
+ profiles.push(name);saved[name]=[];saveProfiles();localStorage.setItem(key(name),"[]");
+ $("newProfileName").value="";selectProfile(name);
+});
+$("deleteProfile").addEventListener("click",()=>{
+ if(profiles.length<=1)return;
+ if(!confirm(`¿Eliminar el perfil "${profile}" y todo su progreso? Esta acción no se puede deshacer.`))return;
+ localStorage.removeItem(key(profile));delete saved[profile];
+ profiles=profiles.filter(p=>p!==profile);saveProfiles();selectProfile(profiles[0]);
+});
+
+// Busca cada montura en la API de Dofusdude, que devuelve la URL de su imagen oficial.
+const imageCache = new Map();
+async function officialIcon(name, box){
+ if(imageCache.has(name)){
+   const url=imageCache.get(name);
+   if(url)showIcon(box,url);
+   return;
+ }
+ box.classList.add("loading");
+ const queries=[name, name.replace(/^Mulagua /i,"")];
+ for(const lang of ["es","en","fr"]){
+  for(const query of queries){
+   try{
+    const endpoint=`https://api.dofusdu.de/dofus3/v1/${lang}/mounts/search?query=${encodeURIComponent(query)}&limit=30`;
+    const res=await fetch(endpoint,{headers:{Accept:"application/json"}});
+    if(!res.ok)continue;
+    const data=await res.json();
+    const rows=Array.isArray(data)?data:(data.items||data.mounts||[]);
+    const norm=s=>(s||"").toString().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase();
+    const target=norm(query);
+    const hit=rows.find(r=>norm(r.name)===target) ||
+              rows.find(r=>norm(r.name).includes(target) || target.includes(norm(r.name)));
+    const images=hit?.image_urls||hit?.images||{};
+    const url=images.sd||images.hq||images.hd||images.icon||hit?.image_url||hit?.image;
+    if(url && typeof url==="string"){
+      imageCache.set(name,url);
+      showIcon(box,url);
+      return;
+    }
+   }catch(e){}
+  }
+ }
+ imageCache.set(name,null);
+ box.classList.remove("loading");
+}
+function showIcon(box,url){
+ box.classList.remove("loading");
+ const img=document.createElement("img");
+ img.alt="Imagen de mulagua de Dofusdude";
+ img.loading="lazy";
+ img.referrerPolicy="no-referrer";
+ img.src=url;
+ img.onerror=()=>{img.remove();box.classList.remove("loading")};
+ box.replaceChildren(img);
+}
+function render(){
+ renderProfiles();
+ if(!profile){
+  $("profileName").textContent="Sin perfil";
+  $("owned").textContent="0";$("left").textContent=all.length;
+  $("bar").style.width="0%";$("percent").textContent="Crea un perfil para comenzar";
+  $("collection").innerHTML='<div class="empty">Todavía no hay perfiles. Escribe un nombre arriba y pulsa «Crear perfil» para comenzar tu colección.</div>';
+  $("reset").disabled=true;
+  return;
+ }
+ $("reset").disabled=false;
+ const done=saved[profile]||[],count=done.length;$("owned").textContent=count;$("left").textContent=all.length-count;
+ const pct=Math.round(count/all.length*100);$("bar").style.width=pct+"%";$("percent").textContent=pct+"% completado";
+ const show=$("showDone").checked,term=$("search").value.trim().toLocaleLowerCase("es");
+ let html="";
+ base.forEach(([a,bs])=>{
+  const items=all.filter(x=>x.a===a&& (show||!done.includes(x.id)) && (!term||x.name.includes(term)));
+  if(!items.length)return;
+  html+=`<section class="group"><h2><span>Mulaguas ${a}</span><span class="muted">${bs.filter(b=>done.includes(a+"|"+b)).length}/${bs.length}</span></h2><div class="grid">`;
+  items.forEach(x=>{
+   const is=done.includes(x.id);
+   html+=`<article class="card ${is?"done":""}" data-id="${x.id}" role="checkbox" aria-checked="${is}" tabindex="0">
+    <div class="art" data-img-for="${encodeURIComponent(x.name)}"><i class="orb a" style="background:${colors[x.a]}"></i><i class="orb b" style="background:${colors[x.b]}"></i></div>
+    <div><div class="cardname">${x.name}</div><div class="tag">${is?"✓ CONSEGUIDA":"PENDIENTE"}</div></div></article>`;
+  });
+  html+="</div></section>";
+ });
+ $("collection").innerHTML=html||'<div class="empty">No hay mulaguas que coincidan con la búsqueda.</div>';
+ document.querySelectorAll(".art[data-img-for]").forEach(box=>officialIcon(decodeURIComponent(box.dataset.imgFor),box));
+ document.querySelectorAll(".card").forEach(card=>{
+  const toggle=()=>{const id=card.dataset.id; saved[profile]=saved[profile].includes(id)?saved[profile].filter(x=>x!==id):[...saved[profile],id];persist()};
+  card.addEventListener("click",toggle);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
+ });
+}
+$("search").addEventListener("input",render);$("showDone").addEventListener("change",render);
+$("reset").addEventListener("click",()=>{if(confirm("¿Reiniciar el progreso de "+profile+"?")){saved[profile]=[];persist()}});
+render();
+</script></body></html>
