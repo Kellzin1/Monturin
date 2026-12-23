@@ -10,7 +10,7 @@ main{max-width:1120px;margin:auto;padding:28px 18px 60px}.top{display:flex;align
 h1{font-size:clamp(25px,4vw,38px);margin:0;letter-spacing:-.04em}.sub{color:var(--muted);margin:6px 0 0}
 .profiles{display:flex;gap:9px;margin:25px 0 18px;flex-wrap:wrap}
 .profile{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 18px;border-radius:12px;cursor:pointer;font-weight:700}
-.profile.active{background:var(--accent);color:#10201f;border-color:var(--accent)}.categories{margin:0 0 18px}.generation{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#151c27;overflow:hidden}.genhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#202838}.genhead h3{margin:0;font-size:16px}.genbody{padding:13px}.subgroup{margin:4px 0 18px}.subgroup:last-child{margin-bottom:0}.subgroup-title{font-size:13px;font-weight:800;color:#c9d7e8;margin:0 0 9px;padding:7px 10px;border-left:3px solid var(--accent);background:#202838;border-radius:5px}.complete{background:#23473f;color:#d8fff3;border:1px solid #367a68;border-radius:9px;padding:8px 11px;font-weight:700;cursor:pointer}.genmeta{color:var(--muted);font-size:12px}.species-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.profile{max-width:100%;overflow-wrap:anywhere}.small:disabled{opacity:.4;cursor:not-allowed}
+.profile.active{background:var(--accent);color:#10201f;border-color:var(--accent)}.categories{margin:0 0 18px}.generation{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#151c27;overflow:hidden}.genhead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#202838}.genhead h3{margin:0;font-size:16px}.genhead-toggle{cursor:pointer;user-select:none}.genhead-toggle:hover{filter:brightness(1.08)}.genhead-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}.reveal-hint{font-weight:700;color:var(--accent)}.genbody{padding:13px}.subgroup{margin:4px 0 18px}.subgroup:last-child{margin-bottom:0}.subgroup-title{font-size:13px;font-weight:800;color:#c9d7e8;margin:0 0 9px;padding:7px 10px;border-left:3px solid var(--accent);background:#202838;border-radius:5px}.complete{background:#23473f;color:#d8fff3;border:1px solid #367a68;border-radius:9px;padding:8px 11px;font-weight:700;cursor:pointer}.genmeta{color:var(--muted);font-size:12px}.species-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.profile{max-width:100%;overflow-wrap:anywhere}.small:disabled{opacity:.4;cursor:not-allowed}.profile-admin{margin-left:auto}.profile-admin #reset{border-color:#8a6638;color:#f3d49b}.profile-admin #deleteProfile{border-color:#70404a;color:#ffc4cc}#resetCategory{border-color:#8a6638;color:#f3d49b}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
 .num{font-size:30px;font-weight:800}.muted{color:var(--muted);font-size:13px}
 .progress{height:9px;background:#30394a;border-radius:20px;overflow:hidden;margin:15px 0 6px}.bar{height:100%;background:linear-gradient(90deg,#43b7a7,#9ce6bd);width:0%;transition:width .2s}
@@ -50,7 +50,10 @@ body[data-theme="bonta"] .generation{background:#112238}body[data-theme="bonta"]
     <input id="newProfileName" type="text" maxlength="28" placeholder="Nombre del nuevo perfil…" aria-label="Nombre del nuevo perfil" required>
     <button class="small" type="submit">＋ Crear perfil</button>
   </form>
-  <button class="small" id="deleteProfile" type="button">Eliminar perfil actual</button>
+  <div class="actions profile-admin">
+    <button class="small" id="reset" type="button">Reiniciar perfil</button>
+    <button class="small" id="deleteProfile" type="button">Eliminar perfil actual</button>
+  </div>
 </div>
 <section class="stats">
 <div class="stat"><div class="num" id="owned">0</div><div class="muted">Conseguidas · <span id="categoryStatName">Dragopavos</span></div></div>
@@ -61,8 +64,7 @@ body[data-theme="bonta"] .generation{background:#112238}body[data-theme="bonta"]
 <div class="controls">
 <input id="search" type="search" placeholder="Buscar montura…">
 <div class="actions">
-<label class="checkline"><input type="checkbox" id="showDone"> Mostrar conseguidas</label>
-<button class="small" id="reset">Reiniciar perfil</button>
+<button class="small" id="resetCategory" type="button">Reiniciar categoría</button>
 </div>
 </div>
 <div id="collection"></div>
@@ -269,6 +271,24 @@ function showIcon(box,url){
  box.replaceChildren(img);
 }
 let activeCategory="Dragopavos";
+const expandedGenerationsKey="mountain_collection_expanded_generations";
+let expandedGenerations={};
+try{expandedGenerations=JSON.parse(localStorage.getItem(expandedGenerationsKey)||"{}")||{}}catch{expandedGenerations={}}
+function generationIsExpanded(category,gen){return !!expandedGenerations[`${category}|${gen}`]}
+function toggleGeneration(category,gen){
+ const k=`${category}|${gen}`;
+ expandedGenerations[k]=!expandedGenerations[k];
+ localStorage.setItem(expandedGenerationsKey,JSON.stringify(expandedGenerations));
+ render();
+}
+const showDoneKey="mountain_collection_show_done_by_category";
+let showDoneByCategory={};
+try{showDoneByCategory=JSON.parse(localStorage.getItem(showDoneKey)||"{}")||{}}catch{showDoneByCategory={}}
+function categoryShowsDone(){return !!showDoneByCategory[activeCategory]}
+function setCategoryShowsDone(value){
+ showDoneByCategory[activeCategory]=!!value;
+ localStorage.setItem(showDoneKey,JSON.stringify(showDoneByCategory));
+}
 function renderCategories(){
  $("categories").innerHTML="";
  speciesNames.forEach(name=>{
@@ -295,15 +315,21 @@ function render(){
  const count=categoryItems.filter(x=>done.includes(x.id)).length;
  $("owned").textContent=count;$("left").textContent=total-count;
  const pct=total?Math.round(count/total*100):0;$("bar").style.width=pct+"%";$("percent").textContent=pct+"% completado en "+activeCategory;
- const show=$("showDone").checked,term=$("search").value.trim().toLocaleLowerCase("es");
- const generations=catalog[activeCategory];let out="";
- generations.forEach((raw,idx)=>{
+ const term=$("search").value.trim().toLocaleLowerCase("es");
+ const generations=catalog[activeCategory];
+ const generationOrder=generations.map((raw,idx)=>{
+  const ids=raw[0].split(";").map(item=>`${activeCategory}|${idx+1}|${item}`);
+  return {raw,idx,allDone:ids.every(id=>done.includes(id))};
+ }).sort((a,b)=>Number(a.allDone)-Number(b.allDone)||a.idx-b.idx);
+ let out="";
+ generationOrder.forEach(({raw,idx})=>{
   const items=raw[0].split(";").map(item=>({id:`${activeCategory}|${idx+1}|${item}`,item,name:`${activeCategory.slice(0,-1)} ${item}`}));
   const completed=items.filter(x=>done.includes(x.id)).length;
-  const visible=items.filter(x=>(show||!done.includes(x.id))&&(!term||x.name.toLocaleLowerCase("es").includes(term)));
+  const expanded=generationIsExpanded(activeCategory,idx+1);
+  const visible=items.filter(x=>(expanded||!done.includes(x.id))&&(!term||x.name.toLocaleLowerCase("es").includes(term)));
   if(term&&!visible.length)return;
   const allDone=completed===items.length;
-  out+=`<section class="generation"><div class="genhead"><div class="species-summary"><h3>Generación ${idx+1}</h3><span class="genmeta">${completed}/${items.length} conseguidas</span></div><button class="complete" data-gen="${idx+1}" type="button">${allDone?"✓ Generación completada":"Completar generación"}</button></div>`;
+  out+=`<section class="generation"><div class="genhead genhead-toggle" data-toggle-gen="${idx+1}" role="button" tabindex="0" aria-expanded="${expanded}" title="Pulsa para mostrar u ocultar las monturas conseguidas"><div class="species-summary"><h3>Generación ${idx+1}</h3><span class="genmeta">${completed}/${items.length} conseguidas</span>${completed?`<span class="genmeta reveal-hint">${expanded?"▾ Ocultar":"▸ Mostrar"} conseguidas</span>`:""}</div><button class="complete" data-gen="${idx+1}" type="button">${allDone?"✓ Generación completada":"Completar generación"}</button></div>`;
   if(visible.length){
    // Agrupa los cruces por los colores base introducidos en la generación
    // anterior (que es la generación pura inmediatamente anterior).
@@ -342,26 +368,77 @@ function render(){
     if(groupName)out+='</section>';
    }
    out+='</div>';
-  }else if(show){out+='<div class="genbody muted">Todas las monturas de esta generación están conseguidas.</div>';}
+  }
   out+='</section>';
  });
  $("collection").innerHTML=out||'<div class="empty">No hay monturas pendientes en esta generación o no coinciden con la búsqueda.</div>';
  document.querySelectorAll(".art[data-img-for]").forEach(box=>officialIcon(decodeURIComponent(box.dataset.imgFor),box));
+ document.querySelectorAll(".genhead-toggle").forEach(head=>{
+  // El encabezado solo despliega/oculta; el botón interno completa la generación.
+  // Ignorar cualquier interacción que provenga de un botón evita dobles activaciones.
+  head.addEventListener("click",e=>{
+   if(e.target.closest("button"))return;
+   toggleGeneration(activeCategory,Number(head.dataset.toggleGen));
+  });
+  head.addEventListener("keydown",e=>{
+   if(e.target!==head)return;
+   if(e.key==="Enter"||e.key===" "){
+    e.preventDefault();
+    toggleGeneration(activeCategory,Number(head.dataset.toggleGen));
+   }
+  });
+ });
  document.querySelectorAll(".card").forEach(card=>{
-  const toggle=()=>{const id=card.dataset.id;saved[profile]=saved[profile]||[];saved[profile]=saved[profile].includes(id)?saved[profile].filter(x=>x!==id):[...saved[profile],id];persist()};
+  const toggle=()=>{
+   const id=card.dataset.id;
+   saved[profile]=saved[profile]||[];
+   const wasDone=saved[profile].includes(id);
+   saved[profile]=wasDone?saved[profile].filter(x=>x!==id):[...saved[profile],id];
+   if(!wasDone){
+    const parts=id.split("|"),gen=Number(parts[1]);
+    const genIds=catalog[activeCategory][gen-1][0].split(";").map(item=>`${activeCategory}|${gen}|${item}`);
+    if(genIds.every(genId=>saved[profile].includes(genId))){
+     expandedGenerations[`${activeCategory}|${gen}`]=false;
+     localStorage.setItem(expandedGenerationsKey,JSON.stringify(expandedGenerations));
+    }
+   }
+   persist();
+  };
   card.addEventListener("click",toggle);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
  });
- document.querySelectorAll(".complete").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".complete").forEach(btn=>btn.addEventListener("click",e=>{
+  e.preventDefault();
+  e.stopPropagation();
+  if(!profile)return;
   const gen=Number(btn.dataset.gen);
   const ids=catalog[activeCategory][gen-1][0].split(";").map(item=>`${activeCategory}|${gen}|${item}`);
   const current=saved[profile]||[];
   const allDone=ids.every(id=>current.includes(id));
-  saved[profile]=allDone?current.filter(id=>!ids.includes(id)):[...new Set([...current,...ids])];
+  saved[profile]=allDone
+   ? current.filter(id=>!ids.includes(id))
+   : [...new Set([...current,...ids])];
+  if(!allDone){
+   expandedGenerations[`${activeCategory}|${gen}`]=false;
+   localStorage.setItem(expandedGenerationsKey,JSON.stringify(expandedGenerations));
+  }
   persist();
  }));
 }
-$("search").addEventListener("input",render);$("showDone").addEventListener("change",render);
-$("reset").addEventListener("click",()=>{if(confirm("¿Reiniciar el progreso de "+profile+"?")){saved[profile]=[];persist()}});
+$("search").addEventListener("input",render);
+
+$("reset").addEventListener("click",()=>{
+ if(!profile)return;
+ if(confirm("¿Reiniciar TODO el progreso del perfil "+profile+" en las tres categorías? Esta acción no se puede deshacer.")){
+  saved[profile]=[];persist();
+ }
+});
+$("resetCategory").addEventListener("click",()=>{
+ if(!profile)return;
+ const ids=all.filter(x=>x.species===activeCategory).map(x=>x.id);
+ if(confirm("¿Reiniciar únicamente el progreso de "+activeCategory+" para el perfil "+profile+"?")){
+  saved[profile]=(saved[profile]||[]).filter(id=>!ids.includes(id));persist();
+ }
+});
 const themeKey="mountain_collection_theme";
 function setTheme(theme){
  document.body.dataset.theme=theme;
